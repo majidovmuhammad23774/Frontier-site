@@ -134,8 +134,14 @@ body{background:#0a0510;background-image:radial-gradient(circle at 20% 10%,rgba(
   <div style="background:linear-gradient(180deg,#2a1a4a,#0a0510);border:4px solid #ff8c00;border-radius:20px;padding:30px 20px;text-align:center;max-width:400px;width:100%;">
     <div style="font-size:70px;">🚜</div>
     <h1 style="color:#ffcc00;font-size:24px;margin:10px 0;">ДОБРО ПОЖАЛОВАТЬ!</h1>
-    <div style="color:#aaddff;font-size:14px;margin:10px 0 20px;">Как тебя зовут, командир?</div>
+    <div style="color:#aaddff;font-size:14px;margin:10px 0;">Как тебя зовут, командир?</div>
     <input type="text" id="nickFirstInput" maxlength="15" placeholder="Введи ник..." style="width:100%;padding:16px;font-size:18px;font-weight:bold;text-align:center;border:3px solid #ff8c00;border-radius:12px;background:#0f0518;color:#fff;outline:none;font-family:inherit;margin-bottom:15px;">
+    <div style="color:#aaddff;font-size:14px;margin:10px 0;">📅 Дата рождения:</div>
+    <div style="display:flex;gap:8px;margin-bottom:15px;">
+      <select id="birthDay" style="flex:1;padding:14px;font-size:16px;font-weight:bold;text-align:center;border:3px solid #ff8c00;border-radius:12px;background:#0f0518;color:#fff;outline:none;font-family:inherit;"></select>
+      <select id="birthMonth" style="flex:1;padding:14px;font-size:16px;font-weight:bold;text-align:center;border:3px solid #ff8c00;border-radius:12px;background:#0f0518;color:#fff;outline:none;font-family:inherit;"></select>
+    </div>
+    <div style="color:#ffcc00;font-size:11px;margin-bottom:15px;">🎁 В день рождения — подарок +10 000 🪙!</div>
     <button onclick="saveFirstNick()" style="width:100%;padding:16px;font-size:18px;font-weight:900;color:#fff;border:none;border-radius:12px;cursor:pointer;font-family:inherit;background:linear-gradient(180deg,#4caf50,#1b5e20);">🚀 НАЧАТЬ ИГРУ</button>
   </div>
 </div>
@@ -226,6 +232,7 @@ body{background:#0a0510;background-image:radial-gradient(circle at 20% 10%,rgba(
     <div class="stat-row"><span>🎰 Фишки:</span><span id="p-chips">500</span></div>
     <div class="stat-row"><span>📜 Сертификаты:</span><span id="p-cert">0</span></div>
     <div class="stat-row"><span>⚔️ Побед:</span><span id="p-wins">0</span></div>
+    <div class="stat-row"><span>🎂 Д.Р.:</span><span id="p-bday">—</span></div>
     <div class="stat-row"><span>🎮 Ник:</span><input type="text" id="nickInput" maxlength="15" placeholder="Игрок" style="flex:1;padding:4px;font-size:13px;border:2px solid #ff8c00;border-radius:6px;background:#0f0518;color:#fff;outline:none;text-align:center;"></div>
     <button class="btn btn-green" onclick="changeNick()">💾 СОХРАНИТЬ НИК</button>
     <button class="btn btn-blue back-btn" onclick="showScreen('screen-main')">◀ НАЗАД</button>
@@ -263,7 +270,7 @@ body{background:#0a0510;background-image:radial-gradient(circle at 20% 10%,rgba(
       <button data-v="fps" onclick="setView('fps')">От 1-го</button>
       <button data-v="tps" onclick="setView('tps')">От 3-го</button>
     </div></div>
-    <div style="font-size:11px;color:#8866aa;text-align:center;padding:8px;">4K = максимальное разрешение (3840×2160). 1px = прикол (танк в 1 пиксель, целься в пиксели!).</div>
+    <div style="font-size:11px;color:#8866aa;text-align:center;padding:8px;">4K = максимальное разрешение (3840×2160). 1px = прикол (танк в 1 пиксель).</div>
     <button class="btn btn-blue back-btn" onclick="showScreen('screen-main')">◀ НАЗАД</button>
   </div>
 
@@ -340,7 +347,7 @@ body{background:#0a0510;background-image:radial-gradient(circle at 20% 10%,rgba(
   </div>
 </div>
 
-<script>// 🚜 ГРОМ ТАНКОВ 3D · v26.0 · 4K + 1px + Адаптив + Админ/Мод панели в бою
+<script>// 🚜 ГРОМ ТАНКОВ 3D · v28.0 · FIX black screen + crits + birthday
 let playerData;
 try { playerData = JSON.parse(localStorage.getItem('grom_tankov_save')) || {}; } catch(e) { playerData = {}; }
 if(!playerData.gold) playerData.gold = 1000;
@@ -362,6 +369,9 @@ if(!playerData.kills) playerData.kills = 0;
 if(!playerData.battles) playerData.battles = 0;
 if(!playerData.usedPromos) playerData.usedPromos = [];
 if(!playerData.settings) playerData.settings = { quality:'ultra', fpsLimit:120, shadows:true, fog:true, view:'fps' };
+if(!playerData.birthDay) playerData.birthDay = 0;
+if(!playerData.birthMonth) playerData.birthMonth = 0;
+if(!playerData.lastBirthdayYear) playerData.lastBirthdayYear = 0;
 
 function saveGame(){ try{ localStorage.setItem('grom_tankov_save', JSON.stringify(playerData)); }catch(e){} }
 function updateUI(){
@@ -423,18 +433,68 @@ function soundExplosion(){ playSound(150,0.4,'sawtooth',0.15); }
 function soundHit(){ playSound(400,0.1,'triangle',0.06); }
 function soundCert(){ playSound(1200,0.25,'sine',0.12); }
 
-// НИК
+// НИК + ДЕНЬ РОЖДЕНИЯ
 function needNickname(){ return !playerData.nickname || playerData.nickname.trim() === ''; }
-function showNickOverlay(){ document.getElementById('nickOverlay').style.display = 'flex'; document.getElementById('nickFirstInput').focus(); }
+function showNickOverlay(){
+  document.getElementById('nickOverlay').style.display = 'flex';
+  initBirthdaySelects();
+  document.getElementById('nickFirstInput').focus();
+}
+function initBirthdaySelects(){
+  const d = document.getElementById('birthDay');
+  const m = document.getElementById('birthMonth');
+  if(!d || !m) return;
+  if(!d.options.length){
+    for(let i=1;i<=31;i++){ const o=document.createElement('option'); o.value=i; o.textContent=i; d.appendChild(o); }
+  }
+  if(!m.options.length){
+    const months=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+    months.forEach((n,i)=>{ const o=document.createElement('option'); o.value=i+1; o.textContent=n; m.appendChild(o); });
+  }
+}
 function saveFirstNick(){
   const inp = document.getElementById('nickFirstInput');
   const nick = inp.value.trim();
   if(nick.length < 3){ inp.placeholder = 'Минимум 3 буквы!'; inp.value = ''; return; }
-  playerData.nickname = nick; saveGame();
+  const dayEl = document.getElementById('birthDay');
+  const monthEl = document.getElementById('birthMonth');
+  const day = dayEl ? parseInt(dayEl.value) || 1 : 1;
+  const month = monthEl ? parseInt(monthEl.value) || 1 : 1;
+  playerData.nickname = nick;
+  playerData.birthDay = day;
+  playerData.birthMonth = month;
+  saveGame();
   document.getElementById('nickOverlay').style.display = 'none';
   showToast('👋 Привет, ' + nick + '!');
   checkAdmin(); checkModPanel();
   if(isModeratorNick(nick)) setTimeout(()=>showToast('🛡️✨ Ты модератор!'),1200);
+  checkBirthday();
+}
+
+// 🎂 ДЕНЬ РОЖДЕНИЯ
+function checkBirthday(){
+  if(!playerData.birthDay || !playerData.birthMonth) return;
+  const now = new Date();
+  const today = now.getDate();
+  const thisMonth = now.getMonth() + 1;
+  const thisYear = now.getFullYear();
+  if(today === playerData.birthDay && thisMonth === playerData.birthMonth){
+    if(playerData.lastBirthdayYear === thisYear) return;
+    playerData.lastBirthdayYear = thisYear;
+    playerData.gold += 10000;
+    saveGame(); updateUI();
+    soundCert();
+    showBirthdayPopup();
+  }
+}
+function showBirthdayPopup(){
+  const existing = document.getElementById('birthdayOverlay');
+  if(existing) existing.remove();
+  const ov = document.createElement('div');
+  ov.id = 'birthdayOverlay';
+  ov.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.92);z-index:10001;display:flex;align-items:center;justify-content:center;padding:15px;';
+  ov.innerHTML = '<div style="background:linear-gradient(180deg,#ffcc00,#8b0000);border:4px solid #fff;border-radius:20px;padding:25px;text-align:center;max-width:400px;width:100%;box-shadow:0 0 60px #ffcc00;"><div style="font-size:70px;animation:modFloat 2s infinite;">🎂</div><h1 style="color:#fff;font-size:24px;margin:10px 0;text-shadow:0 0 15px #fff;">С ДНЁМ РОЖДЕНИЯ!</h1><div style="font-size:16px;color:#fff;margin:8px 0;">Поздравляем, <b>' + (playerData.nickname||'командир') + '</b>!</div><div style="font-size:22px;font-weight:900;color:#fff;margin:15px 0;text-shadow:0 0 10px #fff;">🎁 +10 000 🪙</div><button onclick="document.getElementById(\'birthdayOverlay\').remove()" style="background:linear-gradient(180deg,#4caf50,#1b5e20);color:#fff;border:none;border-radius:12px;padding:16px 40px;font-size:18px;font-weight:bold;cursor:pointer;font-family:inherit;">🎉 СПАСИБО!</button></div>';
+  document.body.appendChild(ov);
 }
 
 // ПАСХАЛКА
@@ -707,6 +767,11 @@ function openProfile(){
   const pc = document.getElementById('p-chips'); if(pc) pc.innerText = (playerData.chips||0).toLocaleString();
   const pct = document.getElementById('p-cert'); if(pct) pct.innerText = (playerData.cert||0).toLocaleString();
   document.getElementById('p-wins').innerText = playerData.wins;
+  const pb = document.getElementById('p-bday');
+  if(pb){
+    if(playerData.birthDay && playerData.birthMonth) pb.innerText = playerData.birthDay + '.' + playerData.birthMonth;
+    else pb.innerText = '—';
+  }
   const ni = document.getElementById('nickInput'); if(ni) ni.value = playerData.nickname || '';
   showScreen('screen-profile');
 }
@@ -730,6 +795,7 @@ function askHelper(){
   let ans = '';
   if(/(привет|здравств|хай|hello|добрый)/.test(q)) ans = 'Привет, ' + nick + '! Спрашивай что угодно.';
   else if(/(сертификат|мистическ|📜)/.test(q)) ans = '📜 Мистический сертификат — редкая валюта! Босс (+10), ежедневно (+1), кейсы, сезон (+5), промокоды. Обменивай в 📜 МИСТИЧЕСКИЕ СЕРТИФИКАТЫ.';
+  else if(/(день рожд|др|birthday|🎂)/.test(q)) ans = '🎂 В день рождения игра поздравляет и даёт +10 000 🪙! Дата указывается при регистрации.';
   else if(/(4к|4k|разрешени|экран|адаптив)/.test(q)) ans = 'В ⚙️ НАСТРОЙКИ есть 4K (3840×2160) и 1px (прикол — танк в 1 пиксель!). Игра адаптируется под любой экран.';
   else if(/(1px|1 пиксел|пиксел)/.test(q)) ans = '😂 1px — минимальная графика: танк рисуется в 1 пиксель, целиться надо в пиксели врагов!';
   else if(/(админ|модер|панел)/.test(q)) ans = '🔓 Админ-панель (мухаммад) и 🛡️✨ Модератор-панель (абубакр, олег) открываются ИЗ БОЯ кнопками справа!';
@@ -738,9 +804,10 @@ function askHelper(){
   else if(/(промокод|код|промо)/.test(q)) ans = 'Введи: МУХАММАД, АРМАТА, КОСМО, АБУБАКР, ОЛЕГ, СЕРТИФИКАТ, МИСТИКА, START2026, GROM, TANK, СЕРТ, MYSTIC.';
   else if(/(настройк|график|fps|фпс|тень|3d|3д)/.test(q)) ans = 'В ⚙️ НАСТРОЙКИ: 1px/Низк/Средн/Высок/МАКС/4K, FPS до 120, тени, туман, вид камеры.';
   else if(/(союзник|друг|команд)/.test(q)) ans = 'Союзники — зелёные танки. Автоматически.';
+  else if(/(крит|урон)/.test(q)) ans = '💥 Криты: 20% шанс ×3 урона.';
   else if(/(спасибо|благодар)/.test(q)) ans = 'Всегда рад, ' + nick + '! 🚜';
   else if(/(пока|до свидан|бай)/.test(q)) ans = 'До встречи, ' + nick + '!';
-  else if(/(помощ|help|что умеешь)/.test(q)) ans = 'Отвечу на всё: игра, босс, сертификаты, союзники, настройки, 4K, 1px, промокоды, панели.';
+  else if(/(помощ|help|что умеешь)/.test(q)) ans = 'Отвечу на всё: игра, босс, сертификаты, союзники, настройки, 4K, 1px, промокоды, панели, день рождения.';
   else {
     const answers = [
       'Интересно, ' + nick + '! В игре это есть в меню.',
@@ -816,7 +883,7 @@ function applyPromo(){
   showToast('🎁 '+code+': +'+(r.gold||0)+' 🪙'+(r.chips?' +'+r.chips+' 🎰':'')+(r.cert?' +'+r.cert+' 📜':''));
 }
 
-// ЕЖЕДНЕВНЫЙ БОНУС
+// ЕЖЕДНЕВНЫЙ БОНУС (без квоты)
 function checkDailyBonus(){
   const now = Date.now();
   const oneDay = 24*60*60*1000;
@@ -839,10 +906,10 @@ function checkDailyBonus(){
 
 // НОВОСТИ
 const NEWS = [
-  {date:'13.10.2026',badge:'update',badgeText:'Обновление',title:'📱 4K + 1px + Адаптив!',text:'Полная адаптация под любой экран! 4K (3840×2160) максимум. 1px — прикол, танк в 1 пиксель!'},
-  {date:'13.10.2026',badge:'update',badgeText:'Обновление',title:'🔓 Панели в бою!',text:'Админ и модератор панели теперь открываются прямо из боя!'},
-  {date:'12.10.2026',badge:'update',badgeText:'Обновление',title:'📜 СЕРТИФИКАТЫ!',text:'Мистическая валюта! +10 📜 за босса!'},
-  {date:'11.10.2026',badge:'event',badgeText:'Событие',title:'☠️ 20 ВОЛН + БОСС!',text:'Волна 20 — АДМИНСКИЙ ТАНК. Убивает с 1 выстрела!'}
+  {date:'15.10.2026',badge:'update',badgeText:'Обновление',title:'🎂 День рождения!',text:'При регистрации — ник + дата рождения. В ДР игра поздравляет и даёт +10 000 🪙!'},
+  {date:'14.10.2026',badge:'fix',badgeText:'Фикс',title:'🛠️ Починен чёрный экран боя!',text:'Исправлен баг с ID playerHp → player-hp.'},
+  {date:'13.10.2026',badge:'update',badgeText:'Обновление',title:'💥 Криты в бою!',text:'20% шанс ×3 урона.'},
+  {date:'11.10.2026',badge:'event',badgeText:'Событие',title:'☠️ 20 ВОЛН + БОСС!',text:'Волна 20 — АДМИНСКИЙ ТАНК!'}
 ];
 const BADGE_CLASS = {update:'badge-update',event:'badge-event',important:'badge-important',fix:'badge-fix'};
 function openNews(){ renderNews(); showScreen('screen-news'); }
@@ -917,7 +984,6 @@ function removeAdminButton(){ const b = document.getElementById('adminBtn'); if(
 
 function openAdminPanel(){
   if(!isAdminNick(playerData.nickname)){ showToast('❌ Только для админов!'); return; }
-  // Закрываем если уже открыта
   const existing = document.getElementById('adminPanelOverlay');
   if(existing) existing.remove();
   const ov = document.createElement('div');
@@ -1086,7 +1152,7 @@ function modSpawnAllies(){
 function modPremium(){ playerData.isPremium = !playerData.isPremium; saveGame(); showToast(playerData.isPremium ? '⭐ Премиум ВКЛ' : '⭐ Премиум ВЫКЛ'); }
 function modGodTeam(){ battle.godMode = true; battle.allies.forEach(a=>{ a.userData.hp = 99999; a.userData.maxHp = 99999; }); showToast('👥 Бог-команда!'); }
 function modWaveJump(w){ if(!battle.running){ showToast('Сначала в бой!'); return; } battle.wave = w - 1; modKillAll(); showToast('☠️ К волне ' + w + '!'); }
-function modHealAll(){ battle.playerHp = 100; document.getElementById('playerHp').innerText = 100; battle.allies.forEach(a=>{ a.userData.hp = a.userData.maxHp; }); showToast('❤️ Все вылечены!'); }
+function modHealAll(){ battle.playerHp = 100; const el = document.getElementById('player-hp'); if(el) el.innerText = 100; battle.allies.forEach(a=>{ a.userData.hp = a.userData.maxHp; }); showToast('❤️ Все вылечены!'); }
 function modTeleportBoss(){
   if(!battle.running || !battle.player){ showToast('Сначала в бой!'); return; }
   let boss = null;
@@ -1170,7 +1236,7 @@ function startBattle(mapName){
   battle.pixelMode = playerData.settings.quality === 'pixel';
   document.getElementById('battle-screen').classList.add('active');
   document.getElementById('wave-num').innerText = 1;
-  document.getElementById('playerHp').innerText = 100;
+  document.getElementById('player-hp').innerText = 100;
   document.getElementById('boss-timer-box').style.display = 'none';
   const lb = document.getElementById('fps-btn'); if(lb) lb.innerText = battle.viewMode==='fps'?'👁️ 1-е лицо':'👁️ 3-е лицо';
   updatePanelButtons();
@@ -1182,7 +1248,6 @@ function startBattle(mapName){
 function init3DBattle(){
   const canvas = document.getElementById('battle-canvas');
   battle.canvas = canvas;
-  // АДАПТИВ ПОД ЛЮБОЙ ЭКРАН
   battle.W = window.innerWidth; battle.H = window.innerHeight;
   canvas.width = battle.W; canvas.height = battle.H;
   canvas.style.width = battle.W + 'px'; canvas.style.height = battle.H + 'px';
@@ -1197,14 +1262,13 @@ function init3DBattle(){
   const isPixel = q === 'pixel';
   const is4K = q === '4k';
 
-  // РАЗРЕШЕНИЕ ПО КАЧЕСТВУ
   let dpr;
-  if(isPixel) dpr = 0.01; // 1px режим - рисуем в 1% размера, апскейлим пиксельно
+  if(isPixel) dpr = 0.01;
   else if(q==='low') dpr = 0.5;
   else if(q==='medium') dpr = 0.8;
   else if(q==='high') dpr = Math.min(window.devicePixelRatio, 1.5);
   else if(q==='ultra') dpr = Math.min(window.devicePixelRatio, 2);
-  else if(is4K) dpr = 4; // 4K максимум!
+  else if(is4K) dpr = 4;
 
   battle.renderer = new THREE.WebGLRenderer({canvas, antialias:q!=='low'&&!isPixel, powerPreference:'high-performance'});
   battle.renderer.setSize(battle.W, battle.H, false);
@@ -1237,7 +1301,6 @@ function init3DBattle(){
     const fill = new THREE.DirectionalLight(0xffaa88, 0.6); fill.position.set(-30, 20, -30); battle.scene.add(fill);
     const rim = new THREE.DirectionalLight(0x88aaff, 0.8); rim.position.set(0, 15, -50); battle.scene.add(rim);
   } else {
-    // 1PX режим - просто плоский свет
     const amb = new THREE.AmbientLight(0xffffff, 1.0);
     battle.scene.add(amb);
   }
@@ -1272,7 +1335,6 @@ function init3DBattle(){
   requestAnimationFrame(battleLoop3D);
 }
 
-// 1PX танк - просто 1 пиксель
 function createTankPixel(){
   const g = new THREE.Group();
   const p = new THREE.Mesh(new THREE.BoxGeometry(0.15,0.15,0.15), new THREE.MeshBasicMaterial({color:0x00ff00}));
@@ -1285,7 +1347,6 @@ function createTankPixel(){
   return g;
 }
 
-// АДАПТИВНОЕ ИЗМЕНЕНИЕ РАЗМЕРА
 window.addEventListener('resize', ()=>{
   if(battle.running && battle.renderer){
     battle.W = window.innerWidth; battle.H = window.innerHeight;
@@ -1559,26 +1620,47 @@ function firePlayer(){
   if(!battle.running || !battle.player) return;
   if(battle.cooldown > 0) return;
   battle.cooldown = 0.28;
-  const p = battle.player;
-  const dir = new THREE.Vector3(0,0,-1).applyQuaternion(p.quaternion);
-  const origin = p.position.clone().add(new THREE.Vector3(0,1.5,0)).add(dir.clone().multiplyScalar(2.5));
-  const isPixel = playerData.settings.quality === 'pixel';
-  const b = new THREE.Mesh(
-    new THREE.SphereGeometry(isPixel?0.05:0.22, isPixel?3:8, isPixel?3:8),
-    new THREE.MeshBasicMaterial({color:0xffff66})
-  );
-  b.position.copy(origin);
-  const dmg = battle.oneShot ? 99999 : 50;
-  b.userData = {dir:dir.clone(), speed:70, life:3, damage:dmg, fromPlayer:true};
-  battle.scene.add(b);
-  battle.bullets.push(b);
-  if(p.userData.muzzle){ p.userData.muzzle.intensity = 4; setTimeout(()=>{ if(p.userData.muzzle) p.userData.muzzle.intensity = 0; }, 70); }
-  soundShoot();
+  try{
+    const p = battle.player;
+    const dir = new THREE.Vector3(0,0,-1).applyQuaternion(p.quaternion);
+    const origin = p.position.clone().add(new THREE.Vector3(0,1.5,0)).add(dir.clone().multiplyScalar(2.5));
+    const isPixel = (playerData.settings && playerData.settings.quality) === 'pixel';
+    const size = isPixel ? 0.05 : 0.22;
+    const segs = isPixel ? 3 : 8;
+    const b = new THREE.Mesh(
+      new THREE.SphereGeometry(size, segs, segs),
+      new THREE.MeshBasicMaterial({color: 0xffff66})
+    );
+    b.position.copy(origin);
+    const isCrit = Math.random() < 0.20;
+    const baseDmg = battle.oneShot ? 99999 : 50;
+    b.userData = {
+      dir: dir.clone(),
+      speed: 70,
+      life: 3,
+      damage: isCrit ? baseDmg * 3 : baseDmg,
+      crit: isCrit,
+      fromPlayer: true
+    };
+    battle.scene.add(b);
+    battle.bullets.push(b);
+    if(p.userData && p.userData.muzzle){
+      p.userData.muzzle.intensity = 4;
+      setTimeout(function(){
+        try{ if(p && p.userData && p.userData.muzzle) p.userData.muzzle.intensity = 0; }catch(e){}
+      }, 70);
+    }
+    soundShoot();
+    if(isCrit) showToast('💥 КРИТ! ×3 урона');
+  }catch(e){
+    console.error('firePlayer ERROR:', e);
+  }
 }
 
 function battleLoop3D(now){
   if(!battle.running) return;
   requestAnimationFrame(battleLoop3D);
+  try{
   if(battle.fpsLimit > 0){
     if(now - battle.lastFrame < 1000/battle.fpsLimit) return;
   }
@@ -1682,10 +1764,12 @@ function battleLoop3D(now){
         const e = battle.enemies[j];
         const hitRadius = e.userData.isBoss ? 5 : 2.4;
         if(b.position.distanceTo(e.position) < hitRadius){
-          const dmg = (b.userData.fromPlayer && battle.oneShot) ? 99999 : b.userData.damage;
+          const dmg = (b.userData.fromPlayer && battle.oneShot) ? 99999 : (b.userData.damage || 50);
           e.userData.hp -= dmg;
-          spawnExplosion(b.position, 0xffaa00, 8);
+          const critHit = !!b.userData.crit;
+          spawnExplosion(b.position, critHit ? 0xffff00 : 0xffaa00, critHit ? 16 : 8);
           soundHit();
+          if(critHit) soundCert();
           hit = true;
           if(e.userData.hp <= 0){
             spawnExplosion(e.position, 0xff4400, e.userData.isBoss ? 100 : 30);
@@ -1726,7 +1810,8 @@ function battleLoop3D(now){
 
   if(battle.map === 'saes' && !battle.godMode){ battle.playerHp -= dt * 2; }
 
-  document.getElementById('player-hp').innerText = Math.max(0, Math.floor(battle.playerHp));
+  const hpEl = document.getElementById('player-hp');
+  if(hpEl) hpEl.innerText = Math.max(0, Math.floor(battle.playerHp));
   if(battle.playerHp <= 0){ endBattle3D(false); return; }
 
   if(battle.bossActive){
@@ -1734,7 +1819,8 @@ function battleLoop3D(now){
     if(battle.bossTimer < 0) battle.bossTimer = 0;
     const mins = Math.floor(battle.bossTimer / 60);
     const secs = Math.floor(battle.bossTimer % 60);
-    document.getElementById('boss-timer').innerText = mins + ':' + (secs < 10 ? '0' : '') + secs;
+    const bt = document.getElementById('boss-timer');
+    if(bt) bt.innerText = mins + ':' + (secs < 10 ? '0' : '') + secs;
     if(battle.bossTimer <= 0){ endBattle3D(false); showToast('⏰ Время вышло!'); return; }
   }
 
@@ -1746,6 +1832,12 @@ function battleLoop3D(now){
   } else { battle.waveDelay = 0; }
 
   battle.renderer.render(battle.scene, battle.camera);
+  }catch(e){
+    console.error('battleLoop3D ERROR:', e);
+    showToast('⚠️ Ошибка: ' + e.message);
+    battle.running = false;
+    setTimeout(exitBattle, 1500);
+  }
 }
 
 function spawnExplosion(pos, colorHex, count){
@@ -1786,7 +1878,6 @@ function exitBattle(){
   battle.bossActive = false;
   document.getElementById('battle-screen').classList.remove('active');
   document.getElementById('boss-timer-box').style.display = 'none';
-  // Закрываем панели если открыты
   closeAdminPanel(); closeModPanel();
   if(battle.renderer){
     try{ battle.renderer.dispose(); }catch(e){}
@@ -1823,9 +1914,10 @@ function updateRank(){
 }
 
 // СТАРТ
-console.log('🚜 Гром Танков 3D v26.0');
+console.log('🚜 Гром Танков 3D v28.0');
 updateUI(); saveGame();
-if(needNickname()){ showNickOverlay(); } else { checkSurprise(); checkAdmin(); checkModPanel(); showSeasonPopup(); }
+initBirthdaySelects();
+if(needNickname()){ showNickOverlay(); } else { checkSurprise(); checkAdmin(); checkModPanel(); showSeasonPopup(); checkBirthday(); }
 updateRank();
 </script>
 
