@@ -3,133 +3,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Armor Thunder — Танковая Аркада</title>
-
-<!-- МЕТА-ТЕГ ДЛЯ ВЕРИФИКАЦИИ GOOGLE -->
-<meta name="google-site-verification" content="eMeYmk2X5zt4qHGBOm16kE7LpmZ7aPsn3NHIhQQ22_4" />
-
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚜</text></svg>">
+<title>Гром Танков 3D — ООО «ГРОМ ТАНКОВ 3Д»©</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚜</text></svg>">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{
-  background:#0a0510;
-  background-image:
-    radial-gradient(circle at 20% 10%, rgba(255,102,0,0.15) 0%, transparent 40%),
-    radial-gradient(circle at 80% 90%, rgba(150,0,200,0.15) 0%, transparent 40%),
-    radial-gradient(circle at 50% 50%, #1a0a2e 0%, #0a0510 100%);
-  background-attachment:fixed;
-  color:#fff;
-  font-family:'Segoe UI',Arial,sans-serif;
-  min-height:100vh;
-  padding:15px;
-}
-.header{max-width:900px;margin:0 auto 20px;display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:linear-gradient(180deg, rgba(30,10,50,0.9), rgba(15,5,30,0.9));border:2px solid #6a2b9a;border-radius:12px;flex-wrap:wrap;gap:10px}
-.header-logo{font-size:22px;font-weight:900;background:linear-gradient(180deg,#ffcc00,#ff6600);-webkit-background-clip:text;background-clip:text;color:transparent}
-.header-btn{padding:10px 18px;font-size:14px;font-weight:bold;color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:inherit;text-decoration:none;background:linear-gradient(180deg,#4caf50,#1b5e20);box-shadow:0 3px 0 #0d3010;display:inline-block}
-.header-btn:active{transform:translateY(2px);box-shadow:none}
-.container{max-width:900px;margin:0 auto}
-.hero{text-align:center;padding:40px 20px;margin-bottom:25px;background:linear-gradient(180deg, rgba(30,10,50,0.95), rgba(15,5,30,0.95));border:3px solid #ff8c00;border-radius:20px}
-.hero-title{font-size:38px;font-weight:900;letter-spacing:2px;background:linear-gradient(180deg,#ffcc00,#ff6600 50%,#cc0066);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
-.hero-subtitle{font-size:16px;color:#ff8c00;letter-spacing:3px;font-weight:bold;margin-bottom:20px}
-.hero-btn{display:inline-block;padding:16px 40px;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(180deg,#4caf50,#1b5e20);box-shadow:0 4px 0 #0d3010;border-radius:12px;text-decoration:none;margin:5px}
-.hero-btn:active{transform:translateY(3px);box-shadow:none}
-.menu{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;margin-bottom:25px}
-.btn{padding:18px;font-size:16px;font-weight:bold;color:#fff;border:none;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;text-decoration:none;text-align:center}
-.btn:active{transform:translateY(3px)}
-.btn-play{background:linear-gradient(180deg,#4caf50,#1b5e20);box-shadow:0 4px 0 #0d3010}
-.btn-news{background:linear-gradient(180deg,#9c27b0,#4a1259);box-shadow:0 4px 0 #2a0833}
-.btn-helper{background:linear-gradient(180deg,#d4a017,#5c460d);box-shadow:0 4px 0 #3a2c08}
-.btn-promo{background:linear-gradient(180deg,#ffcc00,#8b6500);box-shadow:0 4px 0 #5c4000;color:#1a0a2e}
-.btn-download{background:linear-gradient(180deg,#1e88e5,#0d47a1);box-shadow:0 4px 0 #082a5c}
-.section{background:linear-gradient(180deg, rgba(30,10,50,0.9), rgba(15,5,30,0.9));border:2px solid #5a3a8a;border-radius:16px;padding:20px;margin-bottom:20px}
-.section-title{font-size:20px;font-weight:bold;color:#ffcc00;margin-bottom:15px;text-align:center}
-.feature{display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:8px;background:rgba(15,5,30,0.6);border-radius:10px;font-size:14px}
-.feature-icon{font-size:24px}
-.footer{text-align:center;padding:20px;color:#8866aa;font-size:12px}
-.footer b{color:#ffcc00}
-.footer-link{color:#ff8c00;text-decoration:none;margin:0 10px;cursor:pointer}
-.footer-link:hover{text-decoration:underline}
-/* Модальные окна */
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:1000;justify-content:center;align-items:center}
-.modal-content{background:#1a0a2e;border:2px solid #ff8c00;border-radius:12px;padding:20px;max-width:500px;width:90%;max-height:80vh;overflow-y:auto;text-align:left}
-.modal-content h2{color:#ffcc00;text-align:center;margin-top:0}
-.modal-content p{font-size:14px;line-height:1.6;color:#ccc}
-.modal-close{display:block;width:100%;padding:10px;margin-top:15px;background:#c62828;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;font-family:inherit}
+body{background:#0a0510;background-image:radial-gradient(circle at 50% 0%,#2a0a4a 0%,#0a0510 70%);color:#fff;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 50px}
+header{text-align:center;padding:26px 14px;background:rgba(30,12,55,.9);border:2px solid #6a2b9a;border-radius:18px;margin-bottom:18px}
+.logo{font-size:clamp(30px,6vw,50px);font-weight:900;background:linear-gradient(180deg,#ffcc00,#ff6600 50%,#cc0066);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:14px;letter-spacing:4px;margin-top:4px;-webkit-text-fill-color:#00ccff}
+.sub{color:#d8c8f0;max-width:620px;margin:12px auto 18px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{padding:12px 18px;font-size:14px;font-weight:bold;color:#fff;border:none;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.g{background:linear-gradient(180deg,#4caf50,#1b5e20)}
+.pc{background:linear-gradient(180deg,#ff8c00,#b34700);border:2px solid #ffcc00}
+.ny{background:linear-gradient(180deg,#00ccff,#0066aa);border:2px solid #fff}
+.p{background:linear-gradient(180deg,#9c27b0,#4a1259)}
+.sec{background:rgba(24,10,45,.92);border:2px solid #5a3a8a;border-radius:16px;padding:18px 15px;margin-bottom:18px}
+h2{font-size:20px;color:#ffcc00;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{background:#1d0d36;border:2px solid #5a3a8a;border-radius:12px;padding:14px}
+.card.ice{border-color:#00ccff}
+.tag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:bold;margin-right:6px;background:#ff6600}
+.tag.b{background:#00ccff;color:#000}
+.date{font-size:11px;color:#9a7ec0;margin:4px 0 6px}
+.promos{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.code{background:#0f0518;border:2px dashed #ffcc00;color:#ffcc00;padding:5px 10px;border-radius:8px;font-weight:bold;font-size:12px;cursor:pointer}
+.rules{background:rgba(0,204,255,.1);border:2px solid #00ccff;border-radius:12px;padding:11px;font-size:13px;margin-bottom:14px}
+.fg{margin-bottom:11px}
+label{display:block;font-size:13px;font-weight:bold;color:#aaddff;margin-bottom:4px}
+input,textarea{width:100%;padding:11px;border-radius:10px;border:2px solid #6a2b9a;background:#0f0518;color:#fff;font-family:inherit;font-size:14px;outline:none}
+.plats{display:flex;flex-wrap:wrap;gap:8px}
+.pl{background:#0f0518;border:2px solid #5a3a8a;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:6px}
+.pl input{width:15px;height:15px}
+.res{display:none;margin-top:14px;padding:14px;border-radius:12px;background:#133d18;border:2px solid #4caf50}
+.res.kids{background:#004477;border-color:#00ccff}
+.res.warn{background:#5c3c00;border-color:#ffcc00}
+.out{margin-top:10px;padding:10px;background:#0f0518;border:2px dashed #ffcc00;border-radius:8px;font-family:monospace;font-size:12px;word-break:break-all;color:#ffcc00}
+footer{text-align:center;color:#aaddff;font-size:13px;margin-top:18px;font-weight:bold}
 </style>
 </head>
 <body>
+<div class="wrap">
+  <header>
+    <div class="logo">ГРОМ ТАНКОВ<small>🚜 ООО «ГРОМ ТАНКОВ 3Д»© 🎄</small></div>
+    <p class="sub">20 волн танковых боёв, босс-танки, союзники, графика от 1px до 4K и Новогоднее событие с Дедом Морозом! Доступно на Android и ПК.</p>
+    <div class="btns">
+      <a href="https://github.com" download class="btn g">🤖 СКАЧАТЬ APK (ANDROID +5 000 000 🪙)</a>
+      <a href="game.html" class="btn pc">🖥️ ИГРАТЬ НА ПК / В БРАУЗЕРЕ</a>
+      <a href="#partner" class="btn ny">🎥 МЕДИА-ПАРТНЁР</a>
+      <a href="#news" class="btn p">📰 НОВОСТИ</a>
+    </div>
+  </header>
 
-<div class="header">
-  <div class="header-logo">🚜 ARMOR THUNDER</div>
-  <a href="game.html" class="header-btn">🎮 ИГРАТЬ</a>
+  <section class="sec" id="news">
+    <h2>📰 НОВОСТИ И ПРОМОКОДЫ</h2>
+    <div class="grid">
+      <div class="card ice">
+        <div><span class="tag">🎄 Новый год</span><b>🎅 НОВЫЙ ГОД!</b></div>
+        <div class="date">📅 25.12.2026</div>
+        <p>10 волн роботов 🤖 → босс 🎅 Дед Мороз! Награда: танки «Дед Мороз» и «Снежный», 50 000 🪙, 5 000 🎰 и 20 📜.</p>
+      </div>
+      <div class="card">
+        <div><span class="tag b">Обновление</span><b>🎂 День рождения</b></div>
+        <div class="date">📅 20.10.2026</div>
+        <p>Укажи дату рождения в игре и получи подарок +10 000 🪙 в свой праздник!</p>
+      </div>
+      <div class="card">
+        <div><span class="tag b">Обновление</span><b>📱 Графика 4K + 1px</b></div>
+        <div class="date">📅 15.10.2026</div>
+        <p>Адаптив под Android и ПК, FPS до 120, 4K и секретный режим «1px».</p>
+      </div>
+      <div class="card">
+        <div><span class="tag">🎁 Коды</span><b>Промокоды (нажми)</b></div>
+        <div class="date">Скопируй и введи в игре</div>
+        <div class="promos">
+          <span class="code" onclick="cp('НОВЫЙГОД')">НОВЫЙГОД</span>
+          <span class="code" onclick="cp('ДЕДМОРОЗ')">ДЕДМОРОЗ</span>
+          <span class="code" onclick="cp('СНЕГ')">СНЕГ</span>
+          <span class="code" onclick="cp('START2026')">START2026</span>
+          <span class="code" onclick="cp('МИСТИКА')">МИСТИКА</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="partner">
+    <h2>🎥 СТАТЬ МЕДИА-ПАРТНЁРОМ</h2>
+    <div class="rules">
+      <b>📋 Условия:</b><br>
+      • Основной набор — <b>от 13 до 16 лет</b>.<br>
+      • Если тебе <b>младше 9 лет</b> — ты получаешь <b>1-й уровень</b> и специальную <b>детскую версию игры</b>!
+    </div>
+    <form onsubmit="sendApp(event)">
+      <div class="grid">
+        <div class="fg"><label>🎮 Ник в игре</label><input id="nick" required maxlength="20" placeholder="Твой ник"></div>
+        <div class="fg"><label>🎂 Возраст</label><input id="age" type="number" required min="5" max="99" placeholder="Например: 14"></div>
+      </div>
+      <div class="fg">
+        <label>📱 Где снимаешь?</label>
+        <div class="plats">
+          <label class="pl"><input type="checkbox" name="pl" value="TikTok"> TikTok</label>
+          <label class="pl"><input type="checkbox" name="pl" value="YouTube"> YouTube</label>
+          <label class="pl"><input type="checkbox" name="pl" value="Likee"> Likee</label>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="fg"><label>👥 Подписчиков</label><input id="subs" type="number" required min="0" placeholder="1500"></div>
+        <div class="fg"><label>🔗 Канал / профиль</label><input id="link" required placeholder="@канал или ссылка"></div>
+      </div>
+      <div class="fg"><label>🎬 Как и что будешь снимать?</label><textarea id="plan" rows="3" required placeholder="Обзоры танков, прохождение волн, новогодний ивент..."></textarea></div>
+      <button type="submit" class="btn g" style="width:100%;justify-content:center;font-size:16px">🚀 ОТПРАВИТЬ ЗАЯВКУ</button>
+    </form>
+    <div id="res" class="res"></div>
+  </section>
+
+  <footer>🚜 ООО «ГРОМ ТАНКОВ 3Д»© · Все права защищены · 2026</footer>
 </div>
 
-<div class="container">
-  <div class="hero">
-    <div class="hero-title">🚜 ARMOR THUNDER 🚜</div>
-    <div class="hero-subtitle">ТАНКОВАЯ АРКАДА ОТ 1-ГО ЛИЦА</div>
-    <a href="game.html" class="hero-btn">🎮 ИГРАТЬ СЕЙЧАС</a>
-  </div>
-
-  <div class="menu">
-    <a href="game.html" class="btn btn-play">🎮 ИГРАТЬ</a>
-    <a href="news.html" class="btn btn-news">📰 НОВОСТИ</a>
-    <a href="helper.html" class="btn btn-helper">🤖 ПОМОЩНИК</a>
-    <a href="promo.html" class="btn btn-promo">🎁 ПРОМОКОД</a>
-    <a href="https://github.com/majidovmuhammad23774/Frontier-site/raw/main/GromBroni.apk" class="btn btn-download">📥 СКАЧАТЬ APK</a>
-  </div>
-
-  <div class="section">
-    <div class="section-title">📖 ОБ ИГРЕ</div>
-    <div class="feature"><div class="feature-icon">🚜</div><div>Бой от первого лица — танк и человек</div></div>
-    <div class="feature"><div class="feature-icon">👾</div><div>Волны врагов: танки, вертолёты, боссы</div></div>
-    <div class="feature"><div class="feature-icon">😈</div><div>Босс «Астроафлефлан» — каждые 5 волн</div></div>
-    <div class="feature"><div class="feature-icon">🥢</div><div>Палочка-выручалочка — убивает с 1 удара</div></div>
-    <div class="feature"><div class="feature-icon">🏫</div><div>Школа математики — реши пример, получи золото</div></div>
-    <div class="feature"><div class="feature-icon">🎁</div><div>Промокоды, кейсы, облигации</div></div>
-    <div class="feature"><div class="feature-icon">🏆</div><div>Звания, рейтинг, ежедневный бонус</div></div>
-    <div class="feature"><div class="feature-icon">📱</div><div>Работает на телефоне и ПК</div></div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">👑 КОМАНДА</div>
-    <div class="feature"><div class="feature-icon">👑</div><div><b>Мухаммад</b> — Админ (высшая привилегия)</div></div>
-    <div class="feature"><div class="feature-icon">😈</div><div><b>Абубакр</b> — Астроафлефлан (босс игры)</div></div>
-    <div class="feature"><div class="feature-icon">🛡️</div><div><b>Олег</b> — Модератор</div></div>
-    <div class="feature"><div class="feature-icon">🥕</div><div><b>Зенни</b> — Тестировщик (промокод МОРКОВКА)</div></div>
-  </div>
-</div>
-
-<div class="footer">
-  © 2026 <b>Armor Thunder</b> · Автор: <b>PixelMuha77</b>
-  <br><br>
-  <a onclick="document.getElementById('privacyModal').style.display='flex'" class="footer-link">Политика конфиденциальности</a> | 
-  <a onclick="document.getElementById('rulesModal').style.display='flex'" class="footer-link">Правила игры</a>
-</div>
-
-<!-- МОДАЛЬНОЕ ОКНО: ПРАВИЛА -->
-<div class="modal" id="rulesModal">
-  <div class="modal-content">
-    <h2>📜 Правила игры</h2>
-    <p><b>1. Общие положения</b><br>Игра создана в развлекательных целях. Используя сайт, вы соглашаетесь с правилами.</p>
-    <p><b>2. Запрещено</b><br>Использовать читы, оскорблять игроков, выдавать себя за администрацию, использовать баги для накрутки золота.</p>
-    <p><b>3. Ответственность</b><br>За нарушение — бан по IP без предупреждения.</p>
-    <p><b>4. Права</b><br>Все права принадлежат Thunder Tanks LLC (2026).</p>
-    <button class="modal-close" onclick="document.getElementById('rulesModal').style.display='none'">ЗАКРЫТЬ</button>
-  </div>
-</div>
-
-<!-- МОДАЛЬНОЕ ОКНО: КОНФИДЕНЦИАЛЬНОСТЬ -->
-<div class="modal" id="privacyModal">
-  <div class="modal-content">
-    <h2>🔒 Политика конфиденциальности</h2>
-    <p><b>1. Какие данные мы собираем:</b><br>Мы сохраняем ваш игровой прогресс (золото, уровень) в локальной памяти браузера (LocalStorage).</p>
-    <p><b>2. Передача данных:</b><br>Мы не передаем ваши данные третьим лицам. В турнирах ваш никнейм видят другие игроки.</p>
-    <p><b>3. Cookie:</b><br>Сайт не использует сторонние файлы cookie.</p>
-    <p><b>4. Согласие:</b><br>Используя сайт, вы соглашаетесь с этой политикой.</p>
-    <button class="modal-close" onclick="document.getElementById('privacyModal').style.display='none'">ЗАКРЫТЬ</button>
-  </div>
-</div>
-
+<script>
+function cp(c){if(navigator.clipboard)navigator.clipboard.writeText(c);alert('Промокод '+c+' скопирован!');}
+function sendApp(e){
+  e.preventDefault();
+  const plats=Array.from(document.querySelectorAll('input[name="pl"]:checked')).map(x=>x.value);
+  if(!plats.length){alert('Выбери площадку: TikTok, YouTube или Likee!');return;}
+  const data={
+    nick:document.getElementById('nick').value.trim(),
+    age:parseInt(document.getElementById('age').value,10),
+    plats:plats,
+    subs:parseInt(document.getElementById('subs').value,10),
+    link:document.getElementById('link').value.trim(),
+    plan:document.getElementById('plan').value.trim(),
+    date:new Date().toLocaleString('ru-RU')
+  };
+  try{
+    const arr=JSON.parse(localStorage.getItem('grom_partner_apps')||'[]');
+    arr.push(data);
+    localStorage.setItem('grom_partner_apps',JSON.stringify(arr));
+  }catch(err){}
+  const code='GROM-'+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  window._code=code;
+  const r=document.getElementById('res');
+  r.style.display='block';
+  r.className='res';
+  let msg='';
+  if(data.age<9){r.classList.add('kids');msg='<b>🧸 1-й уровень медиа-партнёра!</b><br>Тебе младше 9 лет — открыта специальная <b>детская версия игры</b>!';}
+  else if(data.age>=13&&data.age<=16){msg='<b>✅ Подходит под набор (13–16 лет)!</b>';}
+  else{r.classList.add('warn');msg='<b>⏳ На ручную проверку разработчику!</b>';}
+  r.innerHTML=msg+'<div style="margin-top:8px;font-size:13px">Скопируй код заявки и отправь разработчику (вставляется в admin.html):</div><div class="out">'+code+'</div><button type="button" class="btn p" style="margin-top:10px" onclick="cpCode()">📋 СКОПИРОВАТЬ КОД</button>';
+}
+function cpCode(){if(navigator.clipboard&&window._code){navigator.clipboard.writeText(window._code);alert('Код заявки скопирован!');}}
+</script>
 </body>
 </html>
