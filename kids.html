@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧸 Гром Танков — Детская версия</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧸</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0510;background-image:radial-gradient(circle at 50% 0%,#3a1a6a 0%,#0a0510 70%);color:#fff;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 50px}
+header{text-align:center;padding:26px 14px;background:rgba(40,15,80,.92);border:3px solid #ff9ecb;border-radius:22px;margin-bottom:18px}
+.logo{font-size:clamp(28px,6vw,46px);font-weight:900;background:linear-gradient(180deg,#ffe066,#ff9ecb 50%,#a8e6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:13px;letter-spacing:3px;margin-top:4px;-webkit-text-fill-color:#a8e6ff}
+.sub{color:#e6d8ff;max-width:600px;margin:12px auto 18px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{padding:14px 20px;font-size:15px;font-weight:bold;color:#fff;border:none;border-radius:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:inherit;transition:transform .1s;user-select:none;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(2px)}
+.g{background:linear-gradient(180deg,#6fd36f,#2f8a2f)}
+.pc{background:linear-gradient(180deg,#ffa64d,#b35c00);border:2px solid #ffe066}
+.k{background:linear-gradient(180deg,#ff7ab8,#a3126a);border:2px solid #ffd1e8}
+.p{background:linear-gradient(180deg,#b06fe0,#5a1a9a)}
+.sec{background:rgba(30,12,55,.92);border:2px solid #6a3a9a;border-radius:18px;padding:18px 15px;margin-bottom:18px}
+h2{font-size:20px;color:#ffe066;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:#221040;border:2px solid #6a3a9a;border-radius:14px;padding:14px;text-align:center}
+.card .ico{font-size:46px;margin-bottom:6px}
+.card b{display:block;font-size:15px;margin-bottom:4px}
+.card p{font-size:13px;color:#d8c8f0}
+.note{background:rgba(255,158,203,.12);border:2px dashed #ff9ecb;border-radius:14px;padding:12px;font-size:13px;margin-top:14px;color:#ffe0f0}
+footer{text-align:center;color:#aaddff;font-size:13px;margin-top:18px;font-weight:bold}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:linear-gradient(180deg,#ff7ab8,#a3126a);color:#fff;padding:12px 22px;border-radius:10px;font-weight:bold;font-size:14px;z-index:9999;transition:transform .35s ease;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🧸 ГРОМ ТАНКОВ<small>ДЕТСКАЯ ВЕРСИЯ · 1-Й УРОВЕНЬ</small></div>
+    <p class="sub">Самая добрая версия игры для юных командиров! Без сложных боёв, с яркими танками и подарками.</p>
+    <div class="btns">
+      <a href="game.html" class="btn k">🧸 ИГРАТЬ В ДЕТСКОМ РЕЖИМЕ</a>
+      <a href="index.html" class="btn p">🏠 НА ГЛАВНУЮ</a>
+    </div>
+  </header>
+
+  <section class="sec">
+    <h2>🎁 ЧТО В ДЕТСКОЙ ВЕРСИИ</h2>
+    <div class="grid">
+      <div class="card"><div class="ico">🚜</div><b>Яркие танки</b><p>Красные, синие, золотые и новогодние — Дед Мороз и Снежный.</p></div>
+      <div class="card"><div class="ico">🎁</div><b>Много подарков</b><p>Золото, фишки и сертификаты за каждый бой.</p></div>
+      <div class="card"><div class="ico">🤝</div><b>Верные союзники</b><p>Три зелёных танка всегда прикрывают тебя в бою.</p></div>
+      <div class="card"><div class="ico">🎄</div><b>Новогоднее событие</b><p>10 волн роботов и босс Дед Мороз ждут!</p></div>
+    </div>
+    <div class="note">
+      <b>👨‍👩‍👧 Родителям:</b> версия для детей младше 9 лет. Без чатов, без рекламы, без покупок. Все данные хранятся только на устройстве.
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>🧸 ПРОМОКОДЫ ДЛЯ ДЕТЕЙ</h2>
+    <div class="grid">
+      <div class="card"><div class="ico">🎈</div><b>ДЕТСКИЙ</b><p>Нажми кнопку ниже — промокод скопируется.</p>
+        <button class="btn g" style="margin-top:8px;width:100%;justify-content:center" onclick="cp('ДЕТСКИЙ')">📋 КОПИРОВАТЬ</button>
+      </div>
+      <div class="card"><div class="ico">🍭</div><b>СЛАДКИЙ</b><p>Ещё один подарочный код для юных командиров.</p>
+        <button class="btn g" style="margin-top:8px;width:100%;justify-content:center" onclick="cp('СЛАДКИЙ')">📋 КОПИРОВАТЬ</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>🧸 Гром Танков · Детская версия · 1-й уровень партнёра · 2026</footer>
+</div>
+<div id="toast">Сообщение</div>
+<script>
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.innerText=msg; t.classList.add('show');
+  clearTimeout(t._timer); t._timer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+function cpText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>{},()=>fallbackCopy(text));
+  } else { fallbackCopy(text); }
+}
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text; ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+function cp(code){ cpText(code); toast('📋 Промокод '+code+' скопирован!'); }
+</script>
+</body>
+</html>
