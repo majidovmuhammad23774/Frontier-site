@@ -4,32 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Гром Танков 3D — ООО «ГРОМ ТАНКОВ 3Д»©</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚜</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚜</text></svg>">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#0a0510;background-image:radial-gradient(circle at 50% 0%,#2a0a4a 0%,#0a0510 70%);color:#fff;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5}
+body{background:#0a0510;background-image:radial-gradient(circle at 50% 0%,#2a0a4a 0%,#0a0510 70%);color:#fff;font-family:'Segoe UI',Arial,sans-serif;line-height:1.5;min-height:100vh}
 .wrap{max-width:900px;margin:0 auto;padding:18px 14px 50px}
 header{text-align:center;padding:26px 14px;background:rgba(30,12,55,.9);border:2px solid #6a2b9a;border-radius:18px;margin-bottom:18px}
 .logo{font-size:clamp(30px,6vw,50px);font-weight:900;background:linear-gradient(180deg,#ffcc00,#ff6600 50%,#cc0066);-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo small{display:block;font-size:14px;letter-spacing:4px;margin-top:4px;-webkit-text-fill-color:#00ccff}
+.logo small{display:block;font-size:14px;letter-spacing:4px;margin-top:4px;-webkit-text-fill-color:#4db8e8}
 .sub{color:#d8c8f0;max-width:620px;margin:12px auto 18px;font-size:14px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.btn{padding:12px 18px;font-size:14px;font-weight:bold;color:#fff;border:none;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.btn{padding:12px 18px;font-size:14px;font-weight:bold;color:#fff;border:none;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-family:inherit;transition:transform .1s;user-select:none;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(2px)}
 .g{background:linear-gradient(180deg,#4caf50,#1b5e20)}
 .pc{background:linear-gradient(180deg,#ff8c00,#b34700);border:2px solid #ffcc00}
-.ny{background:linear-gradient(180deg,#00ccff,#0066aa);border:2px solid #fff}
+.ny{background:linear-gradient(180deg,#2f8fc4,#0a4a70);border:2px solid #bfe8ff}
 .p{background:linear-gradient(180deg,#9c27b0,#4a1259)}
+.kids{background:linear-gradient(180deg,#ff5fa2,#a3126a);border:2px solid #ffd1e8}
 .sec{background:rgba(24,10,45,.92);border:2px solid #5a3a8a;border-radius:16px;padding:18px 15px;margin-bottom:18px}
 h2{font-size:20px;color:#ffcc00;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
 .card{background:#1d0d36;border:2px solid #5a3a8a;border-radius:12px;padding:14px}
-.card.ice{border-color:#00ccff}
+.card.ice{border-color:#4db8e8}
 .tag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:bold;margin-right:6px;background:#ff6600}
-.tag.b{background:#00ccff;color:#000}
+.tag.b{background:#4db8e8;color:#001018}
 .date{font-size:11px;color:#9a7ec0;margin:4px 0 6px}
 .promos{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-.code{background:#0f0518;border:2px dashed #ffcc00;color:#ffcc00;padding:5px 10px;border-radius:8px;font-weight:bold;font-size:12px;cursor:pointer}
-.rules{background:rgba(0,204,255,.1);border:2px solid #00ccff;border-radius:12px;padding:11px;font-size:13px;margin-bottom:14px}
+.code{background:#0f0518;border:2px dashed #ffcc00;color:#ffcc00;padding:5px 10px;border-radius:8px;font-weight:bold;font-size:12px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.code:active{transform:scale(0.95)}
+.rules{background:rgba(77,184,232,.1);border:2px solid #4db8e8;border-radius:12px;padding:11px;font-size:13px;margin-bottom:14px}
 .fg{margin-bottom:11px}
 label{display:block;font-size:13px;font-weight:bold;color:#aaddff;margin-bottom:4px}
 input,textarea{width:100%;padding:11px;border-radius:10px;border:2px solid #6a2b9a;background:#0f0518;color:#fff;font-family:inherit;font-size:14px;outline:none}
@@ -37,10 +40,12 @@ input,textarea{width:100%;padding:11px;border-radius:10px;border:2px solid #6a2b
 .pl{background:#0f0518;border:2px solid #5a3a8a;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:6px}
 .pl input{width:15px;height:15px}
 .res{display:none;margin-top:14px;padding:14px;border-radius:12px;background:#133d18;border:2px solid #4caf50}
-.res.kids{background:#004477;border-color:#00ccff}
+.res.kids{background:#0d3347;border-color:#4db8e8}
 .res.warn{background:#5c3c00;border-color:#ffcc00}
 .out{margin-top:10px;padding:10px;background:#0f0518;border:2px dashed #ffcc00;border-radius:8px;font-family:monospace;font-size:12px;word-break:break-all;color:#ffcc00}
 footer{text-align:center;color:#aaddff;font-size:13px;margin-top:18px;font-weight:bold}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:linear-gradient(180deg,#ff8c00,#cc5500);color:#fff;padding:12px 22px;border-radius:10px;font-weight:bold;font-size:14px;z-index:9999;transition:transform .35s ease;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+#toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -49,10 +54,11 @@ footer{text-align:center;color:#aaddff;font-size:13px;margin-top:18px;font-weigh
     <div class="logo">ГРОМ ТАНКОВ<small>🚜 ООО «ГРОМ ТАНКОВ 3Д»© 🎄</small></div>
     <p class="sub">20 волн танковых боёв, босс-танки, союзники, графика от 1px до 4K и Новогоднее событие с Дедом Морозом! Доступно на Android и ПК.</p>
     <div class="btns">
-      <a href="https://github.com" download class="btn g">🤖 СКАЧАТЬ APK (ANDROID +5 000 000 🪙)</a>
-      <a href="game.html" class="btn pc">🖥️ ИГРАТЬ НА ПК / В БРАУЗЕРЕ</a>
+      <a href="https://github.com" download class="btn g">🤖 СКАЧАТЬ APK (+5 000 000 🪙)</a>
+      <a href="game.html" class="btn pc">🖥️ ИГРАТЬ В БРАУЗЕРЕ</a>
       <a href="#partner" class="btn ny">🎥 МЕДИА-ПАРТНЁР</a>
       <a href="#news" class="btn p">📰 НОВОСТИ</a>
+      <a href="kids.html" class="btn kids">🧸 ДЕТСКАЯ ВЕРСИЯ</a>
     </div>
   </header>
 
@@ -92,8 +98,9 @@ footer{text-align:center;color:#aaddff;font-size:13px;margin-top:18px;font-weigh
     <h2>🎥 СТАТЬ МЕДИА-ПАРТНЁРОМ</h2>
     <div class="rules">
       <b>📋 Условия:</b><br>
+      • <b>Одобрение мгновенное</b> — заявка одобряется автоматически.<br>
       • Основной набор — <b>от 13 до 16 лет</b>.<br>
-      • Если тебе <b>младше 9 лет</b> — ты получаешь <b>1-й уровень</b> и специальную <b>детскую версию игры</b>!
+      • Если тебе <b>младше 9 лет</b> — ты получаешь <b>1-й уровень</b> и доступ к <b>детской версии</b> игры.
     </div>
     <form onsubmit="sendApp(event)">
       <div class="grid">
@@ -121,38 +128,69 @@ footer{text-align:center;color:#aaddff;font-size:13px;margin-top:18px;font-weigh
   <footer>🚜 ООО «ГРОМ ТАНКОВ 3Д»© · Все права защищены · 2026</footer>
 </div>
 
+<div id="toast">Сообщение</div>
+
 <script>
-function cp(c){if(navigator.clipboard)navigator.clipboard.writeText(c);alert('Промокод '+c+' скопирован!');}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.innerText=msg; t.classList.add('show');
+  clearTimeout(t._timer); t._timer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+function cpText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>{},()=>fallbackCopy(text));
+  } else { fallbackCopy(text); }
+}
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text; ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+function cp(code){ cpText(code); toast('📋 Промокод '+code+' скопирован!'); }
+function cpCode(){ if(window._code){ cpText(window._code); toast('📋 Код заявки скопирован!'); } }
+
 function sendApp(e){
   e.preventDefault();
   const plats=Array.from(document.querySelectorAll('input[name="pl"]:checked')).map(x=>x.value);
-  if(!plats.length){alert('Выбери площадку: TikTok, YouTube или Likee!');return;}
+  if(!plats.length){ toast('⚠️ Выбери площадку: TikTok, YouTube или Likee!'); return; }
   const data={
     nick:document.getElementById('nick').value.trim(),
     age:parseInt(document.getElementById('age').value,10),
     plats:plats,
-    subs:parseInt(document.getElementById('subs').value,10),
+    subs:parseInt(document.getElementById('subs').value,10)||0,
     link:document.getElementById('link').value.trim(),
     plan:document.getElementById('plan').value.trim(),
     date:new Date().toLocaleString('ru-RU')
   };
+  let level='', kidsLink='';
+  if(data.age<9){ level='🧸 1-й уровень (детский)'; data.status='approved_kids'; kidsLink='<a href="kids.html" class="btn kids" style="margin-top:10px">🧸 ОТКРЫТЬ ДЕТСКУЮ ВЕРСИЮ</a>'; }
+  else if(data.age>=13&&data.age<=16){ level='✅ Основной набор'; data.status='approved_main'; }
+  else { level='✅ Партнёр'; data.status='approved'; }
+  data.level=level;
   try{
     const arr=JSON.parse(localStorage.getItem('grom_partner_apps')||'[]');
     arr.push(data);
     localStorage.setItem('grom_partner_apps',JSON.stringify(arr));
+    localStorage.setItem('grom_partner_active',JSON.stringify(data));
   }catch(err){}
   const code='GROM-'+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
   window._code=code;
   const r=document.getElementById('res');
   r.style.display='block';
-  r.className='res';
-  let msg='';
-  if(data.age<9){r.classList.add('kids');msg='<b>🧸 1-й уровень медиа-партнёра!</b><br>Тебе младше 9 лет — открыта специальная <b>детская версия игры</b>!';}
-  else if(data.age>=13&&data.age<=16){msg='<b>✅ Подходит под набор (13–16 лет)!</b>';}
-  else{r.classList.add('warn');msg='<b>⏳ На ручную проверку разработчику!</b>';}
-  r.innerHTML=msg+'<div style="margin-top:8px;font-size:13px">Скопируй код заявки и отправь разработчику (вставляется в admin.html):</div><div class="out">'+code+'</div><button type="button" class="btn p" style="margin-top:10px" onclick="cpCode()">📋 СКОПИРОВАТЬ КОД</button>';
+  r.className='res' + (data.age<9?' kids':'');
+  r.innerHTML =
+    '<div style="font-size:18px;font-weight:bold;margin-bottom:6px;">🎉 ЗАЯВКА ОДОБРЕНА!</div>'+
+    '<div style="font-size:14px;">Статус: <b>'+level+'</b></div>'+
+    '<div style="font-size:13px;margin-top:6px;color:#cfe;">Ник: <b>'+data.nick+'</b> · Возраст: '+data.age+' · Площадки: '+plats.join(', ')+'</div>'+
+    '<div style="margin-top:10px;font-size:13px">Твой код партнёра (сохрани):</div>'+
+    '<div class="out">'+code+'</div>'+
+    '<button type="button" class="btn p" style="margin-top:10px" onclick="cpCode()">📋 СКОПИРОВАТЬ КОД</button>'+
+    kidsLink;
+  toast('✅ Заявка одобрена автоматически!');
+  r.scrollIntoView({behavior:'smooth',block:'center'});
 }
-function cpCode(){if(navigator.clipboard&&window._code){navigator.clipboard.writeText(window._code);alert('Код заявки скопирован!');}}
 </script>
 </body>
 </html>
